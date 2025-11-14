@@ -1,0 +1,43 @@
+QuickFix Artifact Outline
+=========================
+Use this outline when instructing ChatGPT to produce final notes. After ChatGPT answers, copy the content into
+C:\Work\Projects\QuickFix\Templates\QF_Artifact_Template.md and save it under Artifacts/<Company>.
+
+FRAME
+-----
+1. Summary: 2-3 sentences describing the incident, user impact, and affected assets.
+2. Assumptions: Bullet list of facts the analyst is treating as true.
+3. Hypotheses: 3-5 candidate root causes, each referencing supporting data or catalog entries.
+
+FIND
+----
+List up to three investigative steps. For each step capture:
+- Step #: Sequential number
+- Objective: What signal you are trying to confirm or deny.
+- Tool/Script: Reference from runtime/script_reference.json (disc1, Invoke-PrinterPulse, etc.).
+- Expected Signal: Evidence that proves/disproves the hypothesis.
+
+FIX
+---
+Document 2-3 remediation actions. For each action include:
+- Action: Plain-language task.
+- Root Cause: Which hypothesis it addresses.
+- Guardrails: Risk, approvals, or safety checks.
+- Evidence: What success looks like (log snippet, telemetry, confirmation screenshot, etc.).
+
+FLAG
+----
+Call out preventative tasks, escalations, or customer communications. Include owner and due date when known.
+
+Ticket Notes
+------------
+Provide service-desk-ready notes covering Summary, Discovery, Actions Taken, Results, Next Steps, and Verification.
+
+Next Steps
+----------
+Bullet list of remaining handoff tasks or monitoring actions.
+
+Script Reference Reminder
+-------------------------
+Use runtime/script_reference.json to cite the exact script identifiers and paths, and verify issue matchups through
+runtime/issue_routing.json before recommending any tooling.

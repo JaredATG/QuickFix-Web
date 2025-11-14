@@ -1,0 +1,112 @@
+{
+  "Email": {
+    "Account Compromise": [
+      {
+        "script_key": "identity.bec.initialcontainment",
+        "lifecycle_stage": "Containment",
+        "description": "Disable compromised mailbox, reset credentials, remove malicious rules/delegates.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Bootstrap.BEC.InitialContainment.md"
+      },
+      {
+        "script_key": "identity.bec.investigation",
+        "lifecycle_stage": "Investigation",
+        "description": "Export unified audit log, message trace, and sign-in data.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Bootstrap.BEC.Investigation.md"
+      },
+      {
+        "script_key": "identity.bec.postaudit",
+        "lifecycle_stage": "Verification",
+        "description": "Collect secure score, forwarding summaries, transport rules, auth registrations.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Bootstrap.BEC.PostIncidentAudit.md"
+      }
+    ]
+  },
+  "Printers": {
+    "Queue Health": [
+      {
+        "script_key": "printing.discovery.pulse",
+        "lifecycle_stage": "Discovery",
+        "description": "Inventory spooler state, installed printers, jobs, drivers, PrintService errors.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Invoke-PrinterPulse.md"
+      }
+    ],
+    "Network Reachability": [
+      {
+        "script_key": "printing.discovery.porttest",
+        "lifecycle_stage": "Discovery",
+        "description": "Probe TCP connectivity to printer hosts/ports and capture latency.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Invoke-PrinterPortTest.md"
+      }
+    ],
+    "Stuck Jobs": [
+      {
+        "script_key": "printing.remediation.queueflush",
+        "lifecycle_stage": "Remediation",
+        "description": "Clear print jobs and optionally purge spool folder / restart spooler.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Invoke-PrinterQueueFlush.md"
+      }
+    ],
+    "Inventory": [
+      {
+        "script_key": "printing.discovery.printcollector",
+        "lifecycle_stage": "Discovery",
+        "description": "Capture spooler, printer, driver, and error state for troubleshooting.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\disc_print.md"
+      }
+    ]
+  },
+  "Networking": {
+    "Connectivity Check": [
+      {
+        "script_key": "network.discovery.pulse",
+        "lifecycle_stage": "Discovery",
+        "description": "Summarize adapter state, routes, DNS, reachability tests.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Invoke-NetworkPulse.md"
+      }
+    ]
+  },
+  "Security": {
+    "Protection Health": [
+      {
+        "script_key": "security.discovery.protectionpulse",
+        "lifecycle_stage": "Discovery",
+        "description": "Capture Defender, Windows Update, and reboot-state signals.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Invoke-ProtectionPulse.md"
+      }
+    ]
+  },
+  "Endpoint": {
+    "Performance": [
+      {
+        "script_key": "endpoint.discovery.resourcepulse",
+        "lifecycle_stage": "Discovery",
+        "description": "Snapshot CPU, memory, disk, and top process utilization.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\Invoke-ResourcePulse.md"
+      }
+    ],
+    "Baseline Discovery": [
+      {
+        "script_key": "endpoint.discovery.disc1",
+        "lifecycle_stage": "Discovery",
+        "description": "Comprehensive endpoint hygiene capture (hardware, OS, security, logs).",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\disc1.md"
+      }
+    ],
+    "Deep Dive Diagnostics": [
+      {
+        "script_key": "endpoint.discovery.disc2",
+        "lifecycle_stage": "Discovery",
+        "description": "Connectivity, update, VPN, and storage diagnostics beyond disc1 scope.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\disc2.md"
+      }
+    ],
+    "Display Issues": [
+      {
+        "script_key": "endpoint.discovery.disc_display",
+        "lifecycle_stage": "Discovery",
+        "description": "Monitor/dock diagnostics for flicker/blackout incidents.",
+        "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\disc_display.md"
+      }
+    ]
+  }
+}

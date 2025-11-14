@@ -1,0 +1,38 @@
+name: QuickFix ChatGPT Project
+version: 0.1.0
+audience: Internal Service Desk
+purpose: |
+  Provide a ready-to-run ChatGPT workflow that mirrors the QuickFix FRAME -> FIND -> FIX -> FLAG process
+  without requiring Codex-specific tooling.
+entrypoints:
+  - id: quickfix_workflow
+    description: Guide ChatGPT through the QuickFix workflow to produce analyst notes and handoff artifacts.
+    system_prompt: prompts/workflow_system.yaml
+    human_artifact_outline: templates/qf_artifact_outline.txt
+    required_inputs:
+      - sanitized_ticket_thread
+      - thread_summary_json (from Scripts/Prompts/Thread Prompt - summary.yaml)
+      - discovery_findings
+    optional_inputs:
+      - script_outputs (disc1/disc2/etc.)
+      - endpoint_details
+      - escalation_constraints
+    expected_outputs:
+      - frame_summary
+      - find_steps
+      - fix_plan
+      - flag_items
+      - ticket_notes
+assets:
+  artifact_template_path: C:\\Work\\Projects\\QuickFix\\Templates\\QF_Artifact_Template.md
+  thread_prompt_path: C:\\Work\\Projects\\QuickFix\\Scripts\\Prompts\\Thread Prompt - summary.yaml
+  scripts_root: C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell
+  runtime_catalog: runtime/script_reference.json
+  issue_routing: runtime/issue_routing.json
+  readme: README.txt
+maintenance:
+  owner: QuickFix Service Desk Enablement
+  update_guidance: |
+    Regenerate the runtime/*.json files after any change to Projects/QuickFix/Runtime or Scripts. Keep this
+    project under source control so non-Codex teammates can pull the latest ChatGPT-ready instructions.
+  last_reviewed: 2025-11-14
