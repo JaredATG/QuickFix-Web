@@ -143,6 +143,24 @@
       "risk_level": "ReadOnly",
       "description": "Monitor/dock diagnostics for flicker/blackout incidents.",
       "path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\disc_display.md"
+    },
+    {
+      "script_key": "telephony.teamsphone.linesetup",
+      "display_name": "Teams Phone Line Setup Runbook",
+      "lifecycle_stage": "Planning",
+      "issue_type": "Telephony",
+      "sub_issue_type": "Teams Phone Line Setup/Modification",
+      "runtime_context": "Portal",
+      "risk_level": "ChangesTenant",
+      "description": "Manual Teams Admin Center workflow for auditing existing DIDs, provisioning new numbers, and wiping phones.",
+      "path": "C:\\Work\\Projects\\QuickFix Web\\runbooks\\Telephony.TeamsPhone.LineSetup.md",
+      "permissions_required": "TeamsAdmin",
+      "outputs": [
+        "Manual"
+      ],
+      "dependencies": [],
+      "estimated_duration": "Medium",
+      "log_target": null
     }
   ]
 }

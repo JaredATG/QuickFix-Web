@@ -108,5 +108,15 @@
         "script_path": "C:\\Work\\Projects\\QuickFix\\Scripts\\Powershell\\disc_display.md"
       }
     ]
+  },
+  "Telephony": {
+    "Teams Phone Line Setup/Modification": [
+      {
+        "script_key": "telephony.teamsphone.linesetup",
+        "lifecycle_stage": "Planning",
+        "description": "Manual Teams Admin Center workflow for verifying existing DIDs, provisioning new numbers, and wiping phones.",
+        "script_path": "C:\\Work\\Projects\\QuickFix Web\\runbooks\\Telephony.TeamsPhone.LineSetup.md"
+      }
+    ]
   }
 }
