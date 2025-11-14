@@ -1,0 +1,7 @@
+QuickFix ChatGPT Project Instructions
+1. Load the system prompt from `prompts/workflow_system.yaml` into ChatGPT's system/custom-instructions slot so responses stay in the FRAME -> FIND -> FIX -> FLAG + Ticket Notes/Next Steps format.
+2. Feed ChatGPT the sanitized ticket transcript plus the JSON produced by `C:\Work\Projects\QuickFix\Scripts\Prompts\Thread Prompt - summary.yaml`, then request the final deliverable using `templates\qf_artifact_outline.txt`.
+3. For every hypothesis and FIND/FIX step, cite the aligned entry in `runtime\script_reference.json` (scripts and runbooks such as `telephony.teamsphone.linesetup`) and confirm IssueType/SubIssueType routing via `runtime\issue_routing.json`. Include the script_key, path, and concrete invocation, or explicitly label the work "manual workflow" when nothing matches.
+4. After ChatGPT replies, paste the content into `C:\Work\Projects\QuickFix\Templates\QF_Artifact_Template.md`, save under `C:\Work\Projects\QuickFix\Artifacts\<Company>\<TicketID - TicketTitle>.md`, and keep all artifacts local.
+5. Reference `C:\Work\Projects\QuickFix\README.md`, `Archive\`, and any linked runbooks for remediation context; capture missing data (DID, device model, etc.) as assumptions so FIND can close the gaps.
+6. Always log assumptions, decision logic, `ResolutionStatus`, `VerificationEvidence`, and remaining Next Steps using the tone/process described in `QuickFix Web\README.txt`.
