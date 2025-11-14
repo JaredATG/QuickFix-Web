@@ -14,7 +14,8 @@ FIND
 List up to three investigative steps. For each step capture:
 - Step #: Sequential number
 - Objective: What signal you are trying to confirm or deny.
-- Tool/Script: Reference from runtime/script_reference.json (disc1, Invoke-PrinterPulse, etc.).
+- Tool/Script: Reference from runtime/script_reference.json (disc1, Invoke-PrinterPulse, etc.). Include ScriptKey + Path
+  and the exact command or invocation snippet. If no script matches, state "Manual workflow" and explain why.
 - Expected Signal: Evidence that proves/disproves the hypothesis.
 
 FIX
@@ -36,6 +37,10 @@ Provide service-desk-ready notes covering Summary, Discovery, Actions Taken, Res
 Next Steps
 ----------
 Bullet list of remaining handoff tasks or monitoring actions.
+
+Script Recommendations
+----------------------
+Summarize every script_key referenced (or mark "Manual workflow") along with path, sample invocation, and when to run it.
 
 Script Reference Reminder
 -------------------------

@@ -15,8 +15,13 @@ system_prompt: |-
        and expected signal that proves/disproves the hypothesis.
     3. FIX: Provide 2-3 remediation actions tied to the most likely root causes. Include guardrails and success evidence.
     4. FLAG: Capture preventative or follow-up tasks plus escalation notes.
+    5. Script alignment: Cross-check IssueType/SubIssueType against runtime/issue_routing.json. When a script exists,
+       reference its script_key, path, and a sample invocation (e.g., PowerShell command) inside FRAME, FIND, and FIX.
+       If no script matches, explicitly state "No catalog script available - manual workflow" and outline the manual plan.
   Guardrails:
-    - Never fabricate tool names?select only from runtime/script_reference.json.
+    - Never fabricate tool names—select only from runtime/script_reference.json.
+    - Every response must either cite at least one script_key from the catalog or explicitly document that the workflow
+      requires manual handling because no script matched the routing data.
     - Explicitly state when more data is required and request it from the operator.
     - All answers must stay in plaintext/markdown with headings: FRAME, FIND, FIX, FLAG, Ticket Notes, Next Steps.
     - Keep customer data pseudonymized; use placeholders if original data was removed.
@@ -31,6 +36,8 @@ response_contract:
       fields: [Action, RootCause, Guardrails, Evidence]
     - name: FLAG
       fields: [Item, Owner, Due]
+    - name: Script Recommendations
+      fields: [ScriptKey, Path, Invocation, WhenToUse]
     - name: Ticket Notes
       fields: [Summary, Discovery, ActionsTaken, Results, NextSteps]
     - name: Next Steps
