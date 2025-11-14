@@ -7,16 +7,20 @@ FRAME
 -----
 1. Summary: 2-3 sentences describing the incident, user impact, and affected assets.
 2. Assumptions: Bullet list of facts the analyst is treating as true.
-3. Hypotheses: 3-5 candidate root causes, each referencing supporting data or catalog entries.
+3. Hypotheses: 3-5 candidate root causes, each referencing supporting data or catalog entries and labeling whether a
+   catalog script/runbook (e.g., telephony.teamsphone.linesetup) can validate it. Call out any data gaps that FIND must
+   close (missing DID, device model, etc.).
 
 FIND
 ----
 List up to three investigative steps. For each step capture:
 - Step #: Sequential number
-- Objective: What signal you are trying to confirm or deny.
-- Tool/Script: Reference from runtime/script_reference.json (disc1, Invoke-PrinterPulse, etc.). Include ScriptKey + Path
-  and the exact command or invocation snippet. If no script matches, state "Manual workflow" and explain why.
-- Expected Signal: Evidence that proves/disproves the hypothesis.
+- Objective: Tie directly to one hypothesis and state the signal you plan to confirm or deny.
+- Tool/Script: Reference from runtime/script_reference.json (disc1, Invoke-PrinterPulse, telephony.teamsphone.linesetup, etc.).
+  Include ScriptKey + Path, the exact command or invocation snippet, and (when applicable) the runbook section (e.g.,
+  "Telephony.TeamsPhone.LineSetup.md §2"). If no script matches, state "Manual workflow" and explain why.
+- Expected Signal: Describe the precise evidence that proves/disproves the hypothesis (e.g., `Get-CsOnlineTelephoneNumber`
+  shows ActivationState=Assigned to resource account). Include what result indicates failure/escalation.
 
 FIX
 ---
